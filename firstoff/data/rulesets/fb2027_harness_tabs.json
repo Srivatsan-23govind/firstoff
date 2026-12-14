@@ -1,0 +1,79 @@
+{
+ "name": "Formula Bharat 2027: harness mounting tabs",
+ "note": "A starter set. Read each rule in the current rulebook before you rely on it. The program checks geometry and the material you state. It does not check strength.",
+ "parameters": {
+  "harness_tab_thickness": {
+   "label": "Thinnest steel tab without a physical test",
+   "value": "1.6",
+   "unit": "mm",
+   "source": "Formula Bharat 2027 rules V1.2, T4.5.5",
+   "group": "rule"
+  }
+ },
+ "rules": [
+  {
+   "scope": "part",
+   "where": "",
+   "measure": "material_group",
+   "op": "is",
+   "limit": "\"steel\"",
+   "upper": "",
+   "severity": "must",
+   "help": "Any other material needs the physical test in T4.5.5.",
+   "kind": "measure",
+   "on": true,
+   "origin": "",
+   "id": "fb_tab_steel",
+   "title": "Tab is steel",
+   "source": "Formula Bharat 2027 rules V1.2, T4.5.5"
+  },
+  {
+   "scope": "part",
+   "where": "",
+   "measure": "thickness",
+   "op": ">=",
+   "limit": "harness_tab_thickness",
+   "upper": "",
+   "severity": "must",
+   "help": "A thinner tab needs the physical test in T4.5.5.",
+   "kind": "measure",
+   "on": true,
+   "origin": "",
+   "id": "fb_tab_thick",
+   "title": "Tab is at least 1.6 mm thick",
+   "source": "Formula Bharat 2027 rules V1.2, T4.5.5"
+  },
+  {
+   "scope": "part",
+   "where": "",
+   "measure": "",
+   "op": ">=",
+   "limit": "",
+   "upper": "",
+   "severity": "must",
+   "help": "Attach the calculation or test. This program does not work out strength.",
+   "kind": "confirm",
+   "on": true,
+   "origin": "",
+   "id": "fb_load",
+   "title": "Attachment holds its load: 13 kN shoulder and lap, 6.5 kN anti-submarine, 19.5 kN if lap and anti-submarine are under 100 mm apart",
+   "source": "Formula Bharat 2027 rules V1.2, T4.5.3 and T4.5.4"
+  },
+  {
+   "scope": "part",
+   "where": "",
+   "measure": "",
+   "op": ">=",
+   "limit": "",
+   "upper": "",
+   "severity": "must",
+   "help": "Applies to brackets that are fastened, not welded.",
+   "kind": "confirm",
+   "on": true,
+   "origin": "",
+   "id": "fb_bolts",
+   "title": "Bracket bolted to the primary structure uses two M8 grade 8.8 or stronger fasteners",
+   "source": "Formula Bharat 2027 rules V1.2, T4.5.2"
+  }
+ ]
+}

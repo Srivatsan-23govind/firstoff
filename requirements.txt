@@ -1,0 +1,11 @@
+cadquery-ocp==8.0.1
+vtk==9.6.2
+numpy>=2.5
+ezdxf>=1.4
+openpyxl>=3.1
+reportlab>=5.0
+shapely>=2.2
+pillow>=12
+pypdfium2>=5.15
+PySide6-Essentials>=6.12
+pytest>=9

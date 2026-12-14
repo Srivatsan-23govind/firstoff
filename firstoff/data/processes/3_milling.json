@@ -1,0 +1,434 @@
+{
+ "id": "milling",
+ "order": 3,
+ "name": "CNC milling",
+ "blurb": "Blocks and plates cut with rotating tools",
+ "icon": "milling",
+ "wants": "The machinist programs tool paths from the solid part, so STEP carries the shape. The drawing carries what STEP cannot: tolerances, threads, surface finish and material.",
+ "files": [
+  {
+   "kind": "step",
+   "why": "The shape the machine is programmed from",
+   "on": true
+  },
+  {
+   "kind": "drawing_pdf",
+   "why": "Tolerances, threads, finish and material. These are not in a STEP file.",
+   "on": true
+  },
+  {
+   "kind": "setup_pdf",
+   "why": "How it can be held, what is cut each time it is clamped, and how far cutters reach",
+   "on": true
+  },
+  {
+   "kind": "inspection_xlsx",
+   "why": "To check the finished parts against, with pass or fail as readings go in",
+   "on": true
+  },
+  {
+   "kind": "report_pdf",
+   "why": "Shows what was checked, against which limit, and what was not",
+   "on": true
+  },
+  {
+   "kind": "drawing_dxf",
+   "why": "The dimensioned drawing in CAD form",
+   "on": false
+  }
+ ],
+ "parameters": {
+  "wall_min": {
+   "label": "Thinnest wall that can be made",
+   "value": "1.0 if material_group == \"plastic\" else 0.5",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "wall_good": {
+   "label": "Thinnest wall recommended",
+   "value": "1.5 if material_group == \"plastic\" else 0.8",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "corner_ratio": {
+   "label": "Inside corner radius, as a share of pocket depth",
+   "value": "1/3",
+   "unit": "× depth",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "pocket_ratio": {
+   "label": "Deepest pocket, as a multiple of its width",
+   "value": "4",
+   "unit": "× width",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "hole_min": {
+   "label": "Smallest hole",
+   "value": "1.0",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "hole_good": {
+   "label": "Smallest hole recommended",
+   "value": "2.5",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "hole_depth_good": {
+   "label": "Deepest hole recommended, as a multiple of diameter",
+   "value": "4",
+   "unit": "× diameter",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "hole_depth_max": {
+   "label": "Deepest hole possible, as a multiple of diameter",
+   "value": "40",
+   "unit": "× diameter",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "thread_min": {
+   "label": "Smallest thread recommended",
+   "value": "6",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "thread_length": {
+   "label": "Shortest thread, as a multiple of size",
+   "value": "1.5",
+   "unit": "× size",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "process_tolerance": {
+   "label": "Tightest tolerance the process holds, plus or minus",
+   "value": "0.02",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "cutter_min": {
+   "label": "Smallest end mill you use",
+   "value": "6",
+   "unit": "mm",
+   "source": "Type the diameter from your own tool list",
+   "group": "workshop"
+  },
+  "reach_ratio": {
+   "label": "How far a cutter may stick out, as a multiple of its diameter",
+   "value": "4",
+   "unit": "× diameter",
+   "source": "Common workshop practice. Type your own cutters in for an exact answer",
+   "group": "workshop"
+  },
+  "side_reach": {
+   "label": "Tallest wall your side cutter can finish",
+   "value": "75",
+   "unit": "mm",
+   "source": "A long Ø20 end mill. Ask the workshop",
+   "group": "workshop"
+  },
+  "stock_allowance": {
+   "label": "Extra material on each side of the bar",
+   "value": "3",
+   "unit": "mm",
+   "source": "Ask the workshop",
+   "group": "workshop"
+  },
+  "grip_stock": {
+   "label": "Extra height for the vice to grip the first time",
+   "value": "4",
+   "unit": "mm",
+   "source": "Ask the workshop",
+   "group": "workshop"
+  },
+  "travel_x": {
+   "label": "Machine travel, longest",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "travel_y": {
+   "label": "Machine travel, second",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "travel_z": {
+   "label": "Machine travel, height",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "rate": {
+   "label": "Workshop rate",
+   "value": "",
+   "unit": "per hour",
+   "source": "Left blank, the program shows minutes and no money",
+   "group": "cost"
+  },
+  "setup_minutes": {
+   "label": "Time for one set-up",
+   "value": "30",
+   "unit": "minutes",
+   "source": "Ask the workshop",
+   "group": "cost"
+  },
+  "removal_rate": {
+   "label": "Metal cut away",
+   "value": "10",
+   "unit": "cm³ per minute",
+   "source": "Ask the workshop. Steel is slower than aluminium",
+   "group": "cost"
+  },
+  "cut_force": {
+   "label": "Sideways force on the cutter",
+   "value": "100",
+   "unit": "N",
+   "source": "For the bending estimate only",
+   "group": "cost"
+  }
+ },
+ "rules": [
+  {
+   "id": "sharp_corners",
+   "title": "Inside corners have a radius",
+   "scope": "part",
+   "where": "",
+   "measure": "count(\"sharp_corner\")",
+   "op": "=",
+   "limit": "0",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "A round cutter leaves its own radius. Add a radius, or a relief hole if a square part has to fit.",
+   "origin": "process"
+  },
+  {
+   "id": "closed",
+   "title": "No closed cavities",
+   "scope": "part",
+   "where": "",
+   "measure": "closed_cavities",
+   "op": "=",
+   "limit": "0",
+   "upper": "",
+   "severity": "must",
+   "source": "Follows from the process itself",
+   "help": "No tool can reach inside. Split the part or open the cavity.",
+   "origin": "process"
+  },
+  {
+   "id": "corner_radius",
+   "title": "Inside corner radii suit the pocket depth",
+   "scope": "corner",
+   "where": "",
+   "measure": "radius",
+   "op": ">=",
+   "limit": "corner_ratio * depth",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "A larger radius allows a thicker, stiffer cutter. Going slightly over the limit also gives a better finish.",
+   "origin": "process"
+  },
+  {
+   "id": "pocket_depth",
+   "title": "Pockets are not too deep for their width",
+   "scope": "pocket",
+   "where": "",
+   "measure": "depth",
+   "op": "<=",
+   "limit": "pocket_ratio * width",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Widen the pocket, make it shallower, or open one side.",
+   "origin": "process"
+  },
+  {
+   "id": "wall_min",
+   "title": "Walls are thick enough to make",
+   "scope": "part",
+   "where": "",
+   "measure": "min_wall",
+   "op": ">=",
+   "limit": "wall_min",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Thicken the wall. Below this it bends away from the cutter or breaks.",
+   "origin": "process"
+  },
+  {
+   "id": "wall_good",
+   "title": "Walls are comfortably thick",
+   "scope": "part",
+   "where": "",
+   "measure": "min_wall",
+   "op": ">=",
+   "limit": "wall_good",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Thicken the wall if you can.",
+   "origin": "process"
+  },
+  {
+   "id": "hole_min",
+   "title": "Holes are large enough to drill",
+   "scope": "hole",
+   "where": "",
+   "measure": "diameter",
+   "op": ">=",
+   "limit": "hole_min",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Enlarge the hole.",
+   "origin": "process"
+  },
+  {
+   "id": "hole_good",
+   "title": "Holes avoid micro drilling",
+   "scope": "hole",
+   "where": "",
+   "measure": "diameter",
+   "op": ">=",
+   "limit": "hole_good",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Enlarge the hole if you can.",
+   "origin": "process"
+  },
+  {
+   "id": "hole_depth",
+   "title": "Holes are not too deep",
+   "scope": "hole",
+   "where": "",
+   "measure": "depth / diameter",
+   "op": "<=",
+   "limit": "hole_depth_good",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Use a shorter or wider hole, or drill from both sides.",
+   "origin": "process"
+  },
+  {
+   "id": "hole_depth_max",
+   "title": "Holes can be drilled at all",
+   "scope": "hole",
+   "where": "",
+   "measure": "depth / diameter",
+   "op": "<=",
+   "limit": "hole_depth_max",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Use a shorter or wider hole.",
+   "origin": "process"
+  },
+  {
+   "id": "thread_size",
+   "title": "Threads are a comfortable size",
+   "scope": "hole",
+   "where": "thread_size > 0",
+   "measure": "thread_size",
+   "op": ">=",
+   "limit": "thread_min",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Use a larger screw if you can.",
+   "origin": "process"
+  },
+  {
+   "id": "thread_length",
+   "title": "Threads are long enough",
+   "scope": "hole",
+   "where": "thread_size > 0",
+   "measure": "depth",
+   "op": ">=",
+   "limit": "thread_length * thread_size",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Deepen the hole.",
+   "origin": "process"
+  },
+  {
+   "id": "tolerance",
+   "title": "No tolerance is tighter than the process holds",
+   "scope": "part",
+   "where": "",
+   "measure": "tightest_tolerance",
+   "op": ">=",
+   "limit": "process_tolerance",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Open the tolerance, or plan for grinding or reaming.",
+   "origin": "process"
+  },
+  {
+   "id": "shop_x",
+   "title": "It fits the machine, longest side",
+   "scope": "part",
+   "where": "",
+   "measure": "longest",
+   "op": "<=",
+   "limit": "travel_x",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger machine.",
+   "origin": "process"
+  },
+  {
+   "id": "shop_y",
+   "title": "It fits the machine, second side",
+   "scope": "part",
+   "where": "",
+   "measure": "middle_size",
+   "op": "<=",
+   "limit": "travel_y",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger machine.",
+   "origin": "process"
+  },
+  {
+   "id": "shop_z",
+   "title": "It fits the machine, shortest side",
+   "scope": "part",
+   "where": "",
+   "measure": "shortest",
+   "op": "<=",
+   "limit": "travel_z",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger machine.",
+   "origin": "process"
+  }
+ ],
+ "grade": "m",
+ "notes": [
+  "Geometry not dimensioned here is governed by {step_file}.",
+  "Break sharp edges 0.2 to 0.5 mm unless shown otherwise."
+ ]
+}

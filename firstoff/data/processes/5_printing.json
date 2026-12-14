@@ -1,0 +1,230 @@
+{
+ "id": "printing",
+ "order": 5,
+ "name": "3D printing",
+ "blurb": "Built up in layers",
+ "icon": "printing",
+ "wants": "The printer slices a closed mesh. 3MF is the better file because it states its units. STL does not, so millimetres has to be said separately.",
+ "files": [
+  {
+   "kind": "3mf",
+   "why": "The mesh to print, with its units inside the file",
+   "on": true
+  },
+  {
+   "kind": "stl",
+   "why": "The same mesh for older software. STL has no units, so say millimetres.",
+   "on": true
+  },
+  {
+   "kind": "step",
+   "why": "Exact shape, for services that make their own mesh",
+   "on": true
+  },
+  {
+   "kind": "drawing_pdf",
+   "why": "Critical sizes, material and finish",
+   "on": true
+  },
+  {
+   "kind": "inspection_xlsx",
+   "why": "To check the finished parts against, with pass or fail as readings go in",
+   "on": true
+  },
+  {
+   "kind": "report_pdf",
+   "why": "Shows what was checked, against which limit, and what was not",
+   "on": true
+  }
+ ],
+ "parameters": {
+  "technology": {
+   "label": "Printing technology",
+   "value": "FDM",
+   "unit": "",
+   "source": "Protolabs 3D printing design rules (protolabs.com/media/viknghfd/pl_3dp_design_rules_en.pdf)",
+   "group": "choice",
+   "choices": [
+    "FDM",
+    "SLA",
+    "SLS or MJF",
+    "Metal"
+   ]
+  },
+  "wall_min": {
+   "label": "Thinnest wall",
+   "value": "0.8 if technology == \"FDM\" else 0.5 if technology == \"SLA\" else 0.7 if technology == \"SLS or MJF\" else 0.4",
+   "unit": "mm",
+   "source": "Protolabs 3D printing design rules (protolabs.com/media/viknghfd/pl_3dp_design_rules_en.pdf)",
+   "group": "limit"
+  },
+  "hole_min": {
+   "label": "Smallest hole",
+   "value": "2.0 if technology == \"FDM\" else 0.5 if technology == \"SLA\" else 1.5",
+   "unit": "mm",
+   "source": "Protolabs 3D printing design rules (protolabs.com/media/viknghfd/pl_3dp_design_rules_en.pdf)",
+   "group": "limit"
+  },
+  "pin_min": {
+   "label": "Thinnest pin",
+   "value": "3.0 if technology == \"FDM\" else 0.5 if technology == \"SLA\" else 0.8 if technology == \"SLS or MJF\" else 1.0",
+   "unit": "mm",
+   "source": "Protolabs 3D printing design rules (protolabs.com/media/viknghfd/pl_3dp_design_rules_en.pdf)",
+   "group": "limit"
+  },
+  "process_tolerance": {
+   "label": "Tightest tolerance, plus or minus",
+   "value": "max(0.13, 0.002 * longest) if technology == \"SLA\" else 0.1 if technology == \"Metal\" else max(0.3, 0.003 * longest)",
+   "unit": "mm",
+   "source": "Protolabs 3D printing design rules (protolabs.com/media/viknghfd/pl_3dp_design_rules_en.pdf)",
+   "group": "limit"
+  },
+  "mesh_error": {
+   "label": "Largest gap between mesh and true surface",
+   "value": "0.01",
+   "unit": "mm",
+   "source": "A tenth of the tightest tolerance in the table above",
+   "group": "limit"
+  },
+  "build_x": {
+   "label": "Build space, longest",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "build_y": {
+   "label": "Build space, second",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "build_z": {
+   "label": "Build space, third",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  }
+ },
+ "rules": [
+  {
+   "id": "wall_min",
+   "title": "Walls are thick enough to print",
+   "scope": "part",
+   "where": "",
+   "measure": "min_wall",
+   "op": ">=",
+   "limit": "wall_min",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs 3D printing design rules (protolabs.com/media/viknghfd/pl_3dp_design_rules_en.pdf)",
+   "help": "Thicken the wall.",
+   "origin": "process"
+  },
+  {
+   "id": "hole_min",
+   "title": "Holes are large enough to print open",
+   "scope": "hole",
+   "where": "",
+   "measure": "diameter",
+   "op": ">=",
+   "limit": "hole_min",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs 3D printing design rules (protolabs.com/media/viknghfd/pl_3dp_design_rules_en.pdf)",
+   "help": "Enlarge the hole, or print it small and drill it.",
+   "origin": "process"
+  },
+  {
+   "id": "pin_min",
+   "title": "Pins are thick enough to survive",
+   "scope": "boss",
+   "where": "",
+   "measure": "diameter",
+   "op": ">=",
+   "limit": "pin_min",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs 3D printing design rules (protolabs.com/media/viknghfd/pl_3dp_design_rules_en.pdf)",
+   "help": "Thicken the pin, or use a metal pin.",
+   "origin": "process"
+  },
+  {
+   "id": "closed",
+   "title": "No closed cavities",
+   "scope": "part",
+   "where": "",
+   "measure": "closed_cavities",
+   "op": "=",
+   "limit": "0",
+   "upper": "",
+   "severity": "should",
+   "source": "Follows from the process itself",
+   "help": "Powder, resin or support cannot get out. Add an escape hole.",
+   "origin": "process"
+  },
+  {
+   "id": "tolerance",
+   "title": "No tolerance is tighter than the process holds",
+   "scope": "part",
+   "where": "",
+   "measure": "tightest_tolerance",
+   "op": ">=",
+   "limit": "process_tolerance",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs 3D printing design rules (protolabs.com/media/viknghfd/pl_3dp_design_rules_en.pdf)",
+   "help": "Open the tolerance, or machine that feature after printing.",
+   "origin": "process"
+  },
+  {
+   "id": "shop_x",
+   "title": "It fits the printer, longest side",
+   "scope": "part",
+   "where": "",
+   "measure": "longest",
+   "op": "<=",
+   "limit": "build_x",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger printer.",
+   "origin": "process"
+  },
+  {
+   "id": "shop_y",
+   "title": "It fits the printer, second side",
+   "scope": "part",
+   "where": "",
+   "measure": "middle_size",
+   "op": "<=",
+   "limit": "build_y",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger printer.",
+   "origin": "process"
+  },
+  {
+   "id": "shop_z",
+   "title": "It fits the printer, shortest side",
+   "scope": "part",
+   "where": "",
+   "measure": "shortest",
+   "op": "<=",
+   "limit": "build_z",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger printer.",
+   "origin": "process"
+  }
+ ],
+ "grade": "c",
+ "notes": [
+  "Geometry not dimensioned here is governed by {step_file}.",
+  "Mesh files are in millimetres."
+ ]
+}

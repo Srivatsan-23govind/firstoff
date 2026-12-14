@@ -1,0 +1,55 @@
+{
+ "name": "Before any release",
+ "note": "Short checks worth making on every part, whatever the process.",
+ "parameters": {},
+ "rules": [
+  {
+   "scope": "hole",
+   "where": "diameter <= 13",
+   "measure": "diameter - round(diameter * 10) / 10",
+   "op": "=",
+   "limit": "0",
+   "upper": "",
+   "severity": "should",
+   "help": "Round the hole to the nearest 0.1 mm unless it has to fit something.",
+   "kind": "measure",
+   "on": true,
+   "origin": "",
+   "id": "rb_holes_same",
+   "title": "Hole sizes are standard metric drill sizes",
+   "source": "Good practice: drills are sold in steps of 0.1 mm up to about 13 mm"
+  },
+  {
+   "scope": "part",
+   "where": "",
+   "measure": "",
+   "op": ">=",
+   "limit": "",
+   "upper": "",
+   "severity": "must",
+   "help": "Open the assembly in CAD and run an interference check.",
+   "kind": "confirm",
+   "on": true,
+   "origin": "",
+   "id": "rb_fit",
+   "title": "The part has been checked in the assembly for fit and clearance",
+   "source": "Good practice"
+  },
+  {
+   "scope": "part",
+   "where": "",
+   "measure": "",
+   "op": ">=",
+   "limit": "",
+   "upper": "",
+   "severity": "must",
+   "help": "Check the revision with whoever owns the design.",
+   "kind": "confirm",
+   "on": true,
+   "origin": "",
+   "id": "rb_revision",
+   "title": "This is the revision everyone agreed to make",
+   "source": "Good practice"
+  }
+ ]
+}

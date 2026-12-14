@@ -1,0 +1,13 @@
+Motor mount, revision A
+Draft 14 Dec 2026, 12:03. Draft, not released for manufacture. Checks: not fully checked.
+CAD file 1 As designed.step, SHA-256 701f79e6181047b4cbbc31a5b6d676ca34f228ad721209334ad437696331a811
+
+Each file's SHA-256 fingerprint. If even one character of a file changes, its fingerprint no longer matches.
+
+850c4ec4e780e39e517f65d282d8080d78232484448d1b8835f19f24122f3f2c  DRAFT_EXAMPLE-1_Motor_mount_revA.step
+b1232c401f8faf4954359e5bea5242335e262f94a0db4ac513898d89da18e5b9  DRAFT_EXAMPLE-1_Motor_mount_revA_drawing.pdf
+a16c73587ad8fc33577272843412c23dbccb44f9b40ae1e5512288161ab2ddc4  DRAFT_EXAMPLE-1_Motor_mount_revA_drawing.dxf
+d492572e24199c0ffc1633efb9cca5e7ca42c62b8e9f7b71e2f1abc701ecaba1  DRAFT_EXAMPLE-1_Motor_mount_revA_inspection.xlsx
+c69e20389864cff37978d56a462b9d5f8739c499f5f559c98c76a7b22e124c37  DRAFT_EXAMPLE-1_Motor_mount_revA_setups.pdf
+aa4c93da9065e77a971b9fccac97a6d395f8b9e4457a71a575c92871be8e74a3  DRAFT_EXAMPLE-1_Motor_mount_revA_questions.pdf
+0806ea82cb78c7cec874f7cf23f5a183a65b420b879acf0a20d7f9c12e65a5e5  DRAFT_EXAMPLE-1_Motor_mount_revA_check_report.pdf

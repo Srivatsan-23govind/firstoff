@@ -1,0 +1,71 @@
+{
+ "id": "custom",
+ "order": 7,
+ "name": "Something else",
+ "blurb": "Set your own limits and pick the files",
+ "icon": "custom",
+ "wants": "Casting, moulding, wire cutting, composites or anything not listed. Ask the workshop which files it takes, tick them below, and type its limits in as rules.",
+ "files": [
+  {
+   "kind": "step",
+   "why": "The exact shape",
+   "on": true
+  },
+  {
+   "kind": "drawing_pdf",
+   "why": "Sizes, tolerances, material and finish",
+   "on": true
+  },
+  {
+   "kind": "setup_pdf",
+   "why": "How it can be held, what is cut each time it is clamped, and how far cutters reach",
+   "on": false
+  },
+  {
+   "kind": "inspection_xlsx",
+   "why": "To check the finished parts against, with pass or fail as readings go in",
+   "on": true
+  },
+  {
+   "kind": "report_pdf",
+   "why": "Shows what was checked, against which limit, and what was not",
+   "on": true
+  },
+  {
+   "kind": "cut_dxf",
+   "why": "Full-size outline, for flat parts only",
+   "on": false
+  },
+  {
+   "kind": "flat_dxf",
+   "why": "Unfolded outline, for bent sheet only",
+   "on": false
+  },
+  {
+   "kind": "3mf",
+   "why": "Mesh with units",
+   "on": false
+  },
+  {
+   "kind": "stl",
+   "why": "Mesh without units",
+   "on": false
+  },
+  {
+   "kind": "drawing_dxf",
+   "why": "The dimensioned drawing in CAD form",
+   "on": false
+  },
+  {
+   "kind": "mould_step",
+   "why": "For a mould or pattern: every size made larger by the shrinkage of the material",
+   "on": false
+  }
+ ],
+ "parameters": {},
+ "rules": [],
+ "grade": "m",
+ "notes": [
+  "Geometry not dimensioned here is governed by {step_file}."
+ ]
+}

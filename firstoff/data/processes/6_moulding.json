@@ -1,0 +1,148 @@
+{
+ "id": "moulding",
+ "order": 6,
+ "name": "Moulding or casting",
+ "blurb": "Plastic or metal formed in a mould",
+ "icon": "moulding",
+ "wants": "The toolmaker needs the part as STEP, the direction it comes out of the mould, and the shrinkage of the exact material. The enlarged file is there to check theirs against.",
+ "files": [
+  {
+   "kind": "step",
+   "why": "The finished part at its true size",
+   "on": true
+  },
+  {
+   "kind": "mould_step",
+   "why": "Every size made larger by the shrinkage, for the mould or pattern",
+   "on": true
+  },
+  {
+   "kind": "drawing_pdf",
+   "why": "Tolerances, material and the faces that matter",
+   "on": true
+  },
+  {
+   "kind": "inspection_xlsx",
+   "why": "To check the first parts out of the mould",
+   "on": true
+  },
+  {
+   "kind": "report_pdf",
+   "why": "Shows what was checked, against which limit, and what was not",
+   "on": true
+  },
+  {
+   "kind": "drawing_dxf",
+   "why": "The dimensioned drawing in CAD form",
+   "on": false
+  }
+ ],
+ "parameters": {
+  "draft_min": {
+   "label": "Least draft on walls along the pull",
+   "value": "1",
+   "unit": "°",
+   "source": "Common starting value. Ask the moulder or foundry",
+   "group": "limit"
+  },
+  "wall_min": {
+   "label": "Thinnest wall that fills",
+   "value": "1.0 if material_group == \"plastic\" else 3.0",
+   "unit": "mm",
+   "source": "Common starting value. Ask the moulder or foundry",
+   "group": "limit"
+  },
+  "shrinkage": {
+   "label": "Shrinkage of the material",
+   "value": "",
+   "unit": "%",
+   "source": "On the material's data sheet, or ask the moulder or foundry",
+   "group": "workshop"
+  },
+  "process_tolerance": {
+   "label": "Tightest tolerance the process holds",
+   "value": "0.1 if material_group == \"plastic\" else 0.5",
+   "unit": "mm",
+   "source": "Common starting value. Ask the moulder or foundry",
+   "group": "limit"
+  }
+ },
+ "rules": [
+  {
+   "id": "draft",
+   "title": "Walls have draft, so the part lets go of the mould",
+   "scope": "part",
+   "measure": "least_draft",
+   "op": ">=",
+   "limit": "draft_min",
+   "severity": "must",
+   "source": "Common starting value. Ask the moulder or foundry",
+   "help": "Tilt the walls along the pull direction.",
+   "origin": "process"
+  },
+  {
+   "id": "wall_min",
+   "title": "Walls are thick enough to fill",
+   "scope": "part",
+   "measure": "min_wall",
+   "op": ">=",
+   "limit": "wall_min",
+   "severity": "must",
+   "source": "Common starting value. Ask the moulder or foundry",
+   "help": "Thicken the wall, or ask the moulder if it will fill.",
+   "origin": "process"
+  },
+  {
+   "id": "closed",
+   "title": "No closed cavities",
+   "scope": "part",
+   "measure": "closed_cavities",
+   "op": "=",
+   "limit": "0",
+   "severity": "must",
+   "source": "A mould cannot form a space with no way out",
+   "help": "Open the cavity to the outside.",
+   "origin": "process"
+  },
+  {
+   "id": "undercuts",
+   "title": "Nothing stops it sliding out of the mould",
+   "scope": "part",
+   "measure": "undercuts",
+   "op": "=",
+   "limit": "0",
+   "severity": "should",
+   "source": "An undercut needs a moving core, which costs more",
+   "help": "Redesign the faces shown, or expect a side core.",
+   "origin": "process"
+  },
+  {
+   "id": "sharp_corners",
+   "title": "Inside corners have a radius",
+   "scope": "part",
+   "measure": "count(\"sharp_corner\")",
+   "op": "=",
+   "limit": "0",
+   "severity": "should",
+   "source": "Sharp corners crack and fill badly",
+   "help": "Round the corners.",
+   "origin": "process"
+  },
+  {
+   "id": "tolerance",
+   "title": "No tolerance is tighter than the process holds",
+   "scope": "part",
+   "measure": "tightest_tolerance",
+   "op": ">=",
+   "limit": "process_tolerance",
+   "severity": "should",
+   "source": "Common starting value. Ask the moulder or foundry",
+   "help": "Open the tolerance, or machine that face afterwards.",
+   "origin": "process"
+  }
+ ],
+ "grade": "c",
+ "notes": [
+  "Draft, ejector marks and the split line are to be agreed with the toolmaker before the mould is cut."
+ ]
+}

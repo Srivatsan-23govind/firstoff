@@ -1,0 +1,359 @@
+{
+ "id": "sheet",
+ "order": 2,
+ "name": "Bent sheet metal",
+ "blurb": "Cut flat, then folded on a press brake",
+ "icon": "sheet",
+ "wants": "The workshop cuts the flat shape first, then bends it. It needs the flat outline as a DXF with bend lines kept apart from cut lines, a table of every bend, and the finished shape as STEP so it can use its own bend allowance.",
+ "files": [
+  {
+   "kind": "flat_dxf",
+   "why": "The unfolded outline to cut. Bend lines sit on their own layer, so they are not cut.",
+   "on": true
+  },
+  {
+   "kind": "step",
+   "why": "The finished shape. Workshops often unfold it again with their own bend allowance.",
+   "on": true
+  },
+  {
+   "kind": "drawing_pdf",
+   "why": "Shows the finished shape, every bend angle, radius and direction",
+   "on": true
+  },
+  {
+   "kind": "inspection_xlsx",
+   "why": "To check the finished parts against, with pass or fail as readings go in",
+   "on": true
+  },
+  {
+   "kind": "report_pdf",
+   "why": "Shows what was checked, against which limit, and what was not",
+   "on": true
+  },
+  {
+   "kind": "drawing_dxf",
+   "why": "The dimensioned drawing in CAD form",
+   "on": false
+  }
+ ],
+ "parameters": {
+  "min_hole_ratio": {
+   "label": "Smallest hole, as a multiple of thickness",
+   "value": "1.0",
+   "unit": "× thickness",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication); Protolabs sheet metal design guidelines (protolabs.com/services/sheet-metal-fabrication/design-guidelines)",
+   "group": "limit"
+  },
+  "edge_ratio": {
+   "label": "Hole to part edge, as a multiple of thickness",
+   "value": "1.0",
+   "unit": "× thickness",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication)",
+   "group": "limit"
+  },
+  "spacing_ratio": {
+   "label": "Hole to hole, as a multiple of thickness",
+   "value": "2.0",
+   "unit": "× thickness",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication)",
+   "group": "limit"
+  },
+  "process_tolerance": {
+   "label": "Tightest tolerance the process holds, plus or minus",
+   "value": "0.13 if thickness <= 3.3 else 0.38",
+   "unit": "mm",
+   "source": "Protolabs sheet metal design guidelines (protolabs.com/services/sheet-metal-fabrication/design-guidelines)",
+   "group": "limit"
+  },
+  "max_thickness": {
+   "label": "Thickest sheet the workshop cuts in this material",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "bed_length": {
+   "label": "Machine bed, long side",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "bed_width": {
+   "label": "Machine bed, short side",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "bend_radius_ratio": {
+   "label": "Smallest inside bend radius, as a multiple of thickness",
+   "value": "1.0",
+   "unit": "× thickness",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication)",
+   "group": "limit"
+  },
+  "flange_ratio": {
+   "label": "Shortest flange, as a multiple of thickness",
+   "value": "4.0",
+   "unit": "× thickness",
+   "source": "Protolabs sheet metal design guidelines (protolabs.com/services/sheet-metal-fabrication/design-guidelines)",
+   "group": "limit"
+  },
+  "bend_hole_ratio": {
+   "label": "Hole to start of bend, as a multiple of thickness",
+   "value": "2.0",
+   "unit": "× thickness",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication)",
+   "group": "limit"
+  },
+  "k_factor": {
+   "label": "K-factor for the flat shape",
+   "value": "0.4468",
+   "unit": "",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication) gives this as the average, in a range of 0.3 to 0.5. Your workshop's own value is better.",
+   "group": "limit"
+  },
+  "rate": {
+   "label": "Workshop rate",
+   "value": "",
+   "unit": "per hour",
+   "source": "Left blank, the program shows minutes and no money",
+   "group": "cost"
+  },
+  "cut_speed": {
+   "label": "Cutting speed",
+   "value": "2",
+   "unit": "m per minute",
+   "source": "Ask the workshop. It depends on thickness",
+   "group": "cost"
+  },
+  "bend_minutes": {
+   "label": "Time for one bend",
+   "value": "1",
+   "unit": "minutes",
+   "source": "Ask the workshop",
+   "group": "cost"
+  }
+ },
+ "rules": [
+  {
+   "id": "unfolds",
+   "title": "The part is one thickness throughout and can be unfolded",
+   "scope": "part",
+   "where": "",
+   "measure": "unfolds",
+   "op": "is",
+   "limit": "True",
+   "upper": "",
+   "severity": "must",
+   "source": "Follows from the process itself",
+   "help": "Every bend needs an inside radius in CAD, and the sheet must keep one thickness. Sharp folds cannot be read as bends.",
+   "origin": "process"
+  },
+  {
+   "id": "bend_radius",
+   "title": "Bends are not tighter than the sheet allows",
+   "scope": "bend",
+   "where": "",
+   "measure": "radius",
+   "op": ">=",
+   "limit": "bend_radius_ratio * thickness",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication)",
+   "help": "Open the inside radius. Tight bends can crack, above all in hard aluminium.",
+   "origin": "process"
+  },
+  {
+   "id": "flange",
+   "title": "Flanges are long enough to hold in the brake",
+   "scope": "bend",
+   "where": "",
+   "measure": "flange_outside",
+   "op": ">=",
+   "limit": "flange_ratio * thickness",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs sheet metal design guidelines (protolabs.com/services/sheet-metal-fabrication/design-guidelines)",
+   "help": "Lengthen the flange, or bend it long and trim it.",
+   "origin": "process"
+  },
+  {
+   "id": "bend_hole",
+   "title": "Holes are clear of the bends",
+   "scope": "hole",
+   "where": "",
+   "measure": "bend_distance",
+   "op": ">=",
+   "limit": "bend_hole_ratio * thickness",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication)",
+   "help": "Move the hole away from the bend, or drill it after bending.",
+   "origin": "process"
+  },
+  {
+   "id": "bend_slot",
+   "title": "Slots are clear of the bends",
+   "scope": "slot",
+   "where": "",
+   "measure": "bend_distance",
+   "op": ">=",
+   "limit": "bend_hole_ratio * thickness",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication)",
+   "help": "Move the slot away from the bend.",
+   "origin": "process"
+  },
+  {
+   "id": "second_operations",
+   "title": "Everything can be made in one cut",
+   "scope": "part",
+   "where": "",
+   "measure": "second_operations",
+   "op": "=",
+   "limit": "0",
+   "upper": "",
+   "severity": "should",
+   "source": "Follows from the process itself",
+   "help": "Countersinks, counterbores, blind holes, pockets and threads need a second operation. The cut file carries the plain through hole, and the drawing calls out the rest.",
+   "origin": "process"
+  },
+  {
+   "id": "hole_size",
+   "title": "Holes are at least as wide as the sheet is thick",
+   "scope": "hole",
+   "where": "",
+   "measure": "diameter",
+   "op": ">=",
+   "limit": "min_hole_ratio * thickness",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication); Protolabs sheet metal design guidelines (protolabs.com/services/sheet-metal-fabrication/design-guidelines)",
+   "help": "Widen the hole, or cut a pilot and drill it to size.",
+   "origin": "process"
+  },
+  {
+   "id": "slot_size",
+   "title": "Slots are at least as wide as the sheet is thick",
+   "scope": "slot",
+   "where": "",
+   "measure": "width",
+   "op": ">=",
+   "limit": "min_hole_ratio * thickness",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs sheet metal design guidelines (protolabs.com/services/sheet-metal-fabrication/design-guidelines)",
+   "help": "Widen the slot.",
+   "origin": "process"
+  },
+  {
+   "id": "cutout_size",
+   "title": "Cut-outs are at least as wide as the sheet is thick",
+   "scope": "cutout",
+   "where": "",
+   "measure": "width",
+   "op": ">=",
+   "limit": "min_hole_ratio * thickness",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs sheet metal design guidelines (protolabs.com/services/sheet-metal-fabrication/design-guidelines)",
+   "help": "Widen the cut-out.",
+   "origin": "process"
+  },
+  {
+   "id": "edge_distance",
+   "title": "Holes are far enough from the edge",
+   "scope": "hole",
+   "where": "",
+   "measure": "edge_distance",
+   "op": ">=",
+   "limit": "edge_ratio * thickness",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication)",
+   "help": "Move the hole inwards or widen the part.",
+   "origin": "process"
+  },
+  {
+   "id": "hole_spacing",
+   "title": "Holes are far enough apart",
+   "scope": "hole",
+   "where": "",
+   "measure": "hole_distance",
+   "op": ">=",
+   "limit": "spacing_ratio * thickness",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, sheet metal guide (hubs.com/guides/sheet-metal-fabrication)",
+   "help": "Spread the holes or join them into one slot.",
+   "origin": "process"
+  },
+  {
+   "id": "shop_thickness",
+   "title": "The workshop can cut this thickness",
+   "scope": "part",
+   "where": "",
+   "measure": "thickness",
+   "op": "<=",
+   "limit": "max_thickness",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Use a thinner sheet or another workshop.",
+   "origin": "process"
+  },
+  {
+   "id": "tolerance",
+   "title": "No tolerance is tighter than the process holds",
+   "scope": "part",
+   "where": "",
+   "measure": "tightest_tolerance",
+   "op": ">=",
+   "limit": "process_tolerance",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs sheet metal design guidelines (protolabs.com/services/sheet-metal-fabrication/design-guidelines)",
+   "help": "Open the tolerance, or finish that feature by drilling, reaming or milling.",
+   "origin": "process"
+  },
+  {
+   "id": "shop_length",
+   "title": "The flat shape fits the machine bed, long side",
+   "scope": "part",
+   "where": "",
+   "measure": "flat_length",
+   "op": "<=",
+   "limit": "max(bed_length, bed_width)",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger machine.",
+   "origin": "process"
+  },
+  {
+   "id": "shop_width",
+   "title": "The flat shape fits the machine bed, short side",
+   "scope": "part",
+   "where": "",
+   "measure": "flat_width",
+   "op": "<=",
+   "limit": "min(bed_length, bed_width)",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger machine.",
+   "origin": "process"
+  }
+ ],
+ "grade": "m",
+ "notes": [
+  "Dimensions are of the finished part, after bending.",
+  "Flat shape in {flat_file} uses K-factor {k_factor}. The workshop may unfold the STEP file with its own value.",
+  "Thickness is that of the sheet as bought. The material standard sets its tolerance.",
+  "Remove burrs and sharp edges."
+ ]
+}

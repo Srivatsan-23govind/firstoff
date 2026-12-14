@@ -1,0 +1,200 @@
+{
+ "note": "Typical handbook values: density g/cm3, yield strength MPa, modulus GPa, expansion in millionths per degree, casting or moulding shrinkage in %. They change with supplier, temper and mould, so type the value on your certificate if it matters.",
+ "materials": [
+  {
+   "name": "Mild steel",
+   "group": "steel",
+   "density": 7.85,
+   "yield_mpa": 250,
+   "modulus_gpa": 205,
+   "expansion": 12,
+   "shrinkage": 2
+  },
+  {
+   "name": "Steel AISI 4130",
+   "group": "steel",
+   "density": 7.85,
+   "yield_mpa": 435,
+   "modulus_gpa": 205,
+   "expansion": 12.2,
+   "shrinkage": 2
+  },
+  {
+   "name": "Steel EN8 / 080M40",
+   "group": "steel",
+   "density": 7.85,
+   "yield_mpa": 280,
+   "modulus_gpa": 205,
+   "expansion": 12,
+   "shrinkage": 2
+  },
+  {
+   "name": "Stainless steel 304",
+   "group": "steel",
+   "density": 8.0,
+   "yield_mpa": 215,
+   "modulus_gpa": 193,
+   "expansion": 17.3,
+   "shrinkage": 2.1
+  },
+  {
+   "name": "Stainless steel 316",
+   "group": "steel",
+   "density": 8.0,
+   "yield_mpa": 205,
+   "modulus_gpa": 193,
+   "expansion": 16,
+   "shrinkage": 2.1
+  },
+  {
+   "name": "Aluminium 5052-H32",
+   "group": "aluminium",
+   "density": 2.68,
+   "yield_mpa": 193,
+   "modulus_gpa": 70.3,
+   "expansion": 23.8,
+   "shrinkage": 1.3
+  },
+  {
+   "name": "Aluminium 6061-T6",
+   "group": "aluminium",
+   "density": 2.7,
+   "yield_mpa": 276,
+   "modulus_gpa": 68.9,
+   "expansion": 23.6,
+   "shrinkage": 1.3
+  },
+  {
+   "name": "Aluminium 6082-T6",
+   "group": "aluminium",
+   "density": 2.7,
+   "yield_mpa": 260,
+   "modulus_gpa": 70,
+   "expansion": 23.4,
+   "shrinkage": 1.3
+  },
+  {
+   "name": "Aluminium 7075-T6",
+   "group": "aluminium",
+   "density": 2.81,
+   "yield_mpa": 503,
+   "modulus_gpa": 71.7,
+   "expansion": 23.4,
+   "shrinkage": 1.3
+  },
+  {
+   "name": "Titanium Ti-6Al-4V",
+   "group": "titanium",
+   "density": 4.43,
+   "yield_mpa": 880,
+   "modulus_gpa": 113.8,
+   "expansion": 8.6,
+   "shrinkage": null
+  },
+  {
+   "name": "Brass CZ121",
+   "group": "copper alloy",
+   "density": 8.47,
+   "yield_mpa": 200,
+   "modulus_gpa": 97,
+   "expansion": 20.9,
+   "shrinkage": 1.5
+  },
+  {
+   "name": "Copper C101",
+   "group": "copper alloy",
+   "density": 8.94,
+   "yield_mpa": 200,
+   "modulus_gpa": 117,
+   "expansion": 17,
+   "shrinkage": 1.6
+  },
+  {
+   "name": "Acetal (POM)",
+   "group": "plastic",
+   "density": 1.41,
+   "yield_mpa": 67,
+   "modulus_gpa": 2.8,
+   "expansion": 110,
+   "shrinkage": 2
+  },
+  {
+   "name": "Nylon 6",
+   "group": "plastic",
+   "density": 1.14,
+   "yield_mpa": 80,
+   "modulus_gpa": 2.8,
+   "expansion": 80,
+   "shrinkage": 1.2
+  },
+  {
+   "name": "PEEK",
+   "group": "plastic",
+   "density": 1.31,
+   "yield_mpa": 97,
+   "modulus_gpa": 3.6,
+   "expansion": 47,
+   "shrinkage": 1.2
+  },
+  {
+   "name": "Polycarbonate",
+   "group": "plastic",
+   "density": 1.2,
+   "yield_mpa": 62,
+   "modulus_gpa": 2.35,
+   "expansion": 68,
+   "shrinkage": 0.6
+  },
+  {
+   "name": "Acrylic",
+   "group": "plastic",
+   "density": 1.19,
+   "yield_mpa": 70,
+   "modulus_gpa": 3.2,
+   "expansion": 70,
+   "shrinkage": 0.5
+  },
+  {
+   "name": "ABS",
+   "group": "plastic",
+   "density": 1.04,
+   "yield_mpa": 43,
+   "modulus_gpa": 2.3,
+   "expansion": 90,
+   "shrinkage": 0.6
+  },
+  {
+   "name": "PLA",
+   "group": "plastic",
+   "density": 1.24,
+   "yield_mpa": 55,
+   "modulus_gpa": 3.5,
+   "expansion": 68,
+   "shrinkage": 0.3
+  },
+  {
+   "name": "PETG",
+   "group": "plastic",
+   "density": 1.27,
+   "yield_mpa": 50,
+   "modulus_gpa": 2.1,
+   "expansion": 60,
+   "shrinkage": 0.4
+  },
+  {
+   "name": "Carbon fibre laminate",
+   "group": "composite",
+   "density": 1.55
+  },
+  {
+   "name": "Glass fibre laminate",
+   "group": "composite",
+   "density": 1.85
+  },
+  {
+   "name": "Plywood",
+   "group": "wood",
+   "density": 0.68
+  }
+ ]
+}

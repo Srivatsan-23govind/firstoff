@@ -1,0 +1,1117 @@
+{
+ "body": "Motor mount",
+ "process": "milling",
+ "material": {
+  "name": "Aluminium 6061-T6",
+  "group": "aluminium",
+  "density": 2.7,
+  "yield_mpa": 276,
+  "modulus_gpa": 68.9,
+  "expansion": 23.6,
+  "shrinkage": 1.3
+ },
+ "parameters": {
+  "wall_min": {
+   "label": "Thinnest wall that can be made",
+   "value": "1.0 if material_group == \"plastic\" else 0.5",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "wall_good": {
+   "label": "Thinnest wall recommended",
+   "value": "1.5 if material_group == \"plastic\" else 0.8",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "corner_ratio": {
+   "label": "Inside corner radius, as a share of pocket depth",
+   "value": "1/3",
+   "unit": "× depth",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "pocket_ratio": {
+   "label": "Deepest pocket, as a multiple of its width",
+   "value": "4",
+   "unit": "× width",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "hole_min": {
+   "label": "Smallest hole",
+   "value": "1.0",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "hole_good": {
+   "label": "Smallest hole recommended",
+   "value": "2.5",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "hole_depth_good": {
+   "label": "Deepest hole recommended, as a multiple of diameter",
+   "value": "4",
+   "unit": "× diameter",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "hole_depth_max": {
+   "label": "Deepest hole possible, as a multiple of diameter",
+   "value": "40",
+   "unit": "× diameter",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "thread_min": {
+   "label": "Smallest thread recommended",
+   "value": "6",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "thread_length": {
+   "label": "Shortest thread, as a multiple of size",
+   "value": "1.5",
+   "unit": "× size",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "process_tolerance": {
+   "label": "Tightest tolerance the process holds, plus or minus",
+   "value": "0.02",
+   "unit": "mm",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "group": "limit"
+  },
+  "cutter_min": {
+   "label": "Smallest end mill you use",
+   "value": "6",
+   "unit": "mm",
+   "source": "Type the diameter from your own tool list",
+   "group": "workshop"
+  },
+  "reach_ratio": {
+   "label": "How far a cutter may stick out, as a multiple of its diameter",
+   "value": "4",
+   "unit": "× diameter",
+   "source": "Common workshop practice. Type your own cutters in for an exact answer",
+   "group": "workshop"
+  },
+  "side_reach": {
+   "label": "Tallest wall your side cutter can finish",
+   "value": "75",
+   "unit": "mm",
+   "source": "A long Ø20 end mill. Ask the workshop",
+   "group": "workshop"
+  },
+  "stock_allowance": {
+   "label": "Extra material on each side of the bar",
+   "value": "3",
+   "unit": "mm",
+   "source": "Ask the workshop",
+   "group": "workshop"
+  },
+  "grip_stock": {
+   "label": "Extra height for the vice to grip the first time",
+   "value": "4",
+   "unit": "mm",
+   "source": "Ask the workshop",
+   "group": "workshop"
+  },
+  "travel_x": {
+   "label": "Machine travel, longest",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "travel_y": {
+   "label": "Machine travel, second",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "travel_z": {
+   "label": "Machine travel, height",
+   "value": "",
+   "unit": "mm",
+   "source": "Your workshop. Ask them and type it in.",
+   "group": "workshop"
+  },
+  "rate": {
+   "label": "Workshop rate",
+   "value": "",
+   "unit": "per hour",
+   "source": "Left blank, the program shows minutes and no money",
+   "group": "cost"
+  },
+  "setup_minutes": {
+   "label": "Time for one set-up",
+   "value": "30",
+   "unit": "minutes",
+   "source": "Ask the workshop",
+   "group": "cost"
+  },
+  "removal_rate": {
+   "label": "Metal cut away",
+   "value": "10",
+   "unit": "cm³ per minute",
+   "source": "Ask the workshop. Steel is slower than aluminium",
+   "group": "cost"
+  },
+  "cut_force": {
+   "label": "Sideways force on the cutter",
+   "value": "100",
+   "unit": "N",
+   "source": "For the bending estimate only",
+   "group": "cost"
+  }
+ },
+ "confirmations": {},
+ "targets": {},
+ "tolerances": {
+  "H5.diameter": {
+   "plus": 0.025,
+   "minus": -0.0,
+   "fit": "H7"
+  }
+ },
+ "threads": {},
+ "files": {
+  "step": true,
+  "drawing_pdf": true,
+  "setup_pdf": true,
+  "inspection_xlsx": true,
+  "report_pdf": true,
+  "drawing_dxf": true,
+  "questions_pdf": true
+ },
+ "job": {
+  "part_no": "EXAMPLE-1",
+  "title": "Motor mount",
+  "revision": "A",
+  "quantity": "1",
+  "finish": "As machined",
+  "drawn_by": "Firstoff example",
+  "customer": "",
+  "note": "",
+  "roughness": "Ra 3.2",
+  "edges": "Break all sharp edges 0.2 to 0.5 mm"
+ },
+ "grade": "m",
+ "drawing": {
+  "paper": "auto",
+  "scale": "auto",
+  "projection": "first",
+  "hidden": true,
+  "iso": true,
+  "dims": true,
+  "tags": true,
+  "section": true,
+  "extra": [],
+  "notes": null
+ },
+ "fixes": [
+  {
+   "step": {
+    "kind": "corner_radius",
+    "at": [
+     [
+      72.0,
+      14.0,
+      11.0
+     ],
+     [
+      72.0,
+      48.0,
+      11.0
+     ],
+     [
+      108.0,
+      14.0,
+      11.0
+     ],
+     [
+      108.0,
+      48.0,
+      11.0
+     ]
+    ],
+    "r": 4.0,
+    "title": "Round the corners of pocket P2, R4"
+   },
+   "volume": 137.34517542566755,
+   "moved": 1.6568542494923844,
+   "title": "Round the corners of pocket P2, R4"
+  }
+ ],
+ "answers": {
+  "finish:H5.diameter": "boring or reaming"
+ },
+ "fields": [],
+ "datums": [
+  {
+   "letter": "A",
+   "kind": "face",
+   "text": "The largest flat face",
+   "why": "It is what the part stands on, and the holes are square to it.",
+   "face": 29,
+   "feature": "",
+   "normal": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "area": 9361.421242213919,
+   "at": [
+    12.44545292943918,
+    3.445452929439186,
+    0.0
+   ]
+  },
+  {
+   "letter": "B",
+   "kind": "face",
+   "text": "The longest straight side",
+   "why": "Long, so it stops the part from turning.",
+   "face": 30,
+   "feature": "",
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "area": 7544.731251010853,
+   "at": [
+    29.571765245098387,
+    80.0,
+    20.359069453145793
+   ]
+  },
+  {
+   "letter": "C",
+   "kind": "face",
+   "text": "A side square to B",
+   "why": "It fixes the last direction.",
+   "face": 9,
+   "feature": "",
+   "normal": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "area": 1735.7256661176918,
+   "at": [
+    3.552713678801e-15,
+    68.15978255253482,
+    11.84021744746517
+   ]
+  }
+ ],
+ "geometry": [
+  {
+   "kind": "flatness",
+   "value": 0.05,
+   "features": [],
+   "datums": []
+  },
+  {
+   "kind": "position",
+   "value": 0.1,
+   "features": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+   ],
+   "datums": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ ],
+ "revisions": [],
+ "setup": {
+  "name": "",
+  "version": 0,
+  "values": {},
+  "notes": [],
+  "naming": "{part}_{rev}_{what}",
+  "line": "",
+  "logo": "",
+  "needs_approval": false,
+  "approvers": []
+ },
+ "supplier": "",
+ "approval": {},
+ "tools": [],
+ "format": 1,
+ "scale": 1.0,
+ "step": "1 As designed.step",
+ "step_near": "1 As designed.step",
+ "step_print": "701f79e6181047b4cbbc31a5b6d676ca34f228ad721209334ad437696331a811",
+ "rules": [
+  {
+   "id": "sharp_corners",
+   "title": "Inside corners have a radius",
+   "scope": "part",
+   "where": "",
+   "measure": "count(\"sharp_corner\")",
+   "op": "=",
+   "limit": "0",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "A round cutter leaves its own radius. Add a radius, or a relief hole if a square part has to fit.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "closed",
+   "title": "No closed cavities",
+   "scope": "part",
+   "where": "",
+   "measure": "closed_cavities",
+   "op": "=",
+   "limit": "0",
+   "upper": "",
+   "severity": "must",
+   "source": "Follows from the process itself",
+   "help": "No tool can reach inside. Split the part or open the cavity.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "corner_radius",
+   "title": "Inside corner radii suit the pocket depth",
+   "scope": "corner",
+   "where": "",
+   "measure": "radius",
+   "op": ">=",
+   "limit": "corner_ratio * depth",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "A larger radius allows a thicker, stiffer cutter. Going slightly over the limit also gives a better finish.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "pocket_depth",
+   "title": "Pockets are not too deep for their width",
+   "scope": "pocket",
+   "where": "",
+   "measure": "depth",
+   "op": "<=",
+   "limit": "pocket_ratio * width",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Widen the pocket, make it shallower, or open one side.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "wall_min",
+   "title": "Walls are thick enough to make",
+   "scope": "part",
+   "where": "",
+   "measure": "min_wall",
+   "op": ">=",
+   "limit": "wall_min",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Thicken the wall. Below this it bends away from the cutter or breaks.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "wall_good",
+   "title": "Walls are comfortably thick",
+   "scope": "part",
+   "where": "",
+   "measure": "min_wall",
+   "op": ">=",
+   "limit": "wall_good",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Thicken the wall if you can.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "hole_min",
+   "title": "Holes are large enough to drill",
+   "scope": "hole",
+   "where": "",
+   "measure": "diameter",
+   "op": ">=",
+   "limit": "hole_min",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Enlarge the hole.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "hole_good",
+   "title": "Holes avoid micro drilling",
+   "scope": "hole",
+   "where": "",
+   "measure": "diameter",
+   "op": ">=",
+   "limit": "hole_good",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Enlarge the hole if you can.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "hole_depth",
+   "title": "Holes are not too deep",
+   "scope": "hole",
+   "where": "",
+   "measure": "depth / diameter",
+   "op": "<=",
+   "limit": "hole_depth_good",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Use a shorter or wider hole, or drill from both sides.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "hole_depth_max",
+   "title": "Holes can be drilled at all",
+   "scope": "hole",
+   "where": "",
+   "measure": "depth / diameter",
+   "op": "<=",
+   "limit": "hole_depth_max",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Use a shorter or wider hole.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "thread_size",
+   "title": "Threads are a comfortable size",
+   "scope": "hole",
+   "where": "thread_size > 0",
+   "measure": "thread_size",
+   "op": ">=",
+   "limit": "thread_min",
+   "upper": "",
+   "severity": "should",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Use a larger screw if you can.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "thread_length",
+   "title": "Threads are long enough",
+   "scope": "hole",
+   "where": "thread_size > 0",
+   "measure": "depth",
+   "op": ">=",
+   "limit": "thread_length * thread_size",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Deepen the hole.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "tolerance",
+   "title": "No tolerance is tighter than the process holds",
+   "scope": "part",
+   "where": "",
+   "measure": "tightest_tolerance",
+   "op": ">=",
+   "limit": "process_tolerance",
+   "upper": "",
+   "severity": "must",
+   "source": "Protolabs Network, CNC design guide (hubs.com/knowledge-base/how-design-parts-cnc-machining)",
+   "help": "Open the tolerance, or plan for grinding or reaming.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "shop_x",
+   "title": "It fits the machine, longest side",
+   "scope": "part",
+   "where": "",
+   "measure": "longest",
+   "op": "<=",
+   "limit": "travel_x",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger machine.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "shop_y",
+   "title": "It fits the machine, second side",
+   "scope": "part",
+   "where": "",
+   "measure": "middle_size",
+   "op": "<=",
+   "limit": "travel_y",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger machine.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  },
+  {
+   "id": "shop_z",
+   "title": "It fits the machine, shortest side",
+   "scope": "part",
+   "where": "",
+   "measure": "shortest",
+   "op": "<=",
+   "limit": "travel_z",
+   "upper": "",
+   "severity": "must",
+   "source": "Your workshop. Ask them and type it in.",
+   "help": "Split the part or find a larger machine.",
+   "kind": "measure",
+   "on": true,
+   "origin": "process"
+  }
+ ],
+ "features": {
+  "H1": {
+   "kind": "hole",
+   "at": [
+    16.000000000000004,
+    7.500000000000002,
+    16.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "diameter": 6.6,
+    "depth": 16.0,
+    "x": 16.000000000000004,
+    "y": 7.500000000000002,
+    "z": 16.0,
+    "edge_distance": 4.2,
+    "hole_distance": 3.200000000000001,
+    "edge_to_centre": 7.5,
+    "pitch": 44.22951503238533
+   }
+  },
+  "H2": {
+   "kind": "hole",
+   "at": [
+    60.00000000000001,
+    12.000000000000002,
+    16.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "diameter": 9.0,
+    "depth": 16.0,
+    "cbore_diameter": 16.0,
+    "cbore_depth": 5.0,
+    "x": 60.00000000000001,
+    "y": 12.000000000000002,
+    "z": 16.0,
+    "edge_distance": 4.0,
+    "hole_distance": 5.088007490635062,
+    "edge_to_centre": 12.0,
+    "pitch": 28.0
+   }
+  },
+  "H3": {
+   "kind": "hole",
+   "at": [
+    60.00000000000001,
+    40.0,
+    16.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "diameter": 9.0,
+    "depth": 16.0,
+    "cbore_diameter": 16.0,
+    "cbore_depth": 5.0,
+    "x": 60.00000000000001,
+    "y": 40.0,
+    "z": 16.0,
+    "edge_distance": 10.0,
+    "hole_distance": 4.0,
+    "edge_to_centre": 18.0,
+    "pitch": 28.0
+   }
+  },
+  "H4": {
+   "kind": "hole",
+   "at": [
+    104.0,
+    7.500000000000002,
+    16.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "diameter": 6.6,
+    "depth": 16.0,
+    "x": 104.0,
+    "y": 7.500000000000002,
+    "z": 16.0,
+    "edge_distance": 4.2,
+    "hole_distance": 3.200000000000001,
+    "edge_to_centre": 7.5,
+    "pitch": 44.22951503238532
+   }
+  },
+  "H5": {
+   "kind": "hole",
+   "at": [
+    60.00000000000001,
+    80.0,
+    46.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "v": {
+    "diameter": 44.0,
+    "depth": 16.0,
+    "x": 60.00000000000001,
+    "y": 80.0,
+    "z": 46.0,
+    "edge_distance": 2.0,
+    "hole_distance": 9.250000000000522,
+    "edge_to_centre": 24.0,
+    "pitch": 34.00000000000053
+   }
+  },
+  "H6": {
+   "kind": "hole",
+   "at": [
+    35.958369439657005,
+    80.0,
+    70.041630560343
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "v": {
+    "diameter": 5.5,
+    "depth": 16.0,
+    "x": 35.958369439657005,
+    "y": 80.0,
+    "z": 70.041630560343,
+    "edge_distance": 5.208369439657005,
+    "hole_distance": 9.250000000000536,
+    "edge_to_centre": 7.958369439657005,
+    "pitch": 34.00000000000054
+   }
+  },
+  "H7": {
+   "kind": "hole",
+   "at": [
+    84.041630560343,
+    80.0,
+    70.041630560343
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "v": {
+    "diameter": 5.5,
+    "depth": 16.0,
+    "x": 84.041630560343,
+    "y": 80.0,
+    "z": 70.041630560343,
+    "edge_distance": 5.208369439657005,
+    "hole_distance": 9.250000000000522,
+    "edge_to_centre": 7.958369439657005,
+    "pitch": 34.00000000000053
+   }
+  },
+  "P1": {
+   "kind": "pocket",
+   "at": [
+    30.000000000000007,
+    31.0,
+    16.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "length": 36.0,
+    "width": 34.0,
+    "depth": 10.0,
+    "size_x": 36.0,
+    "size_y": 34.0,
+    "corner_radius": 4.0,
+    "x": 30.000000000000007,
+    "y": 31.0,
+    "z": 16.0,
+    "edge_distance": 10.0,
+    "hole_distance": 3.200000000000001
+   }
+  },
+  "P2": {
+   "kind": "pocket",
+   "at": [
+    90.0,
+    31.0,
+    16.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "length": 36.0,
+    "width": 34.0,
+    "depth": 10.0,
+    "size_x": 36.0,
+    "size_y": 34.0,
+    "corner_radius": 4.0,
+    "x": 90.0,
+    "y": 31.0,
+    "z": 16.0,
+    "edge_distance": 10.0,
+    "hole_distance": 3.200000000000001
+   }
+  },
+  "C1": {
+   "kind": "corner",
+   "at": [
+    16.000000000000004,
+    18.0,
+    11.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 4.0,
+    "depth": 10.0,
+    "angle": 90.0000000000059,
+    "x": 16.000000000000004,
+    "y": 18.0,
+    "z": 11.0
+   }
+  },
+  "C2": {
+   "kind": "corner",
+   "at": [
+    16.000000000000004,
+    44.0,
+    11.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 4.0,
+    "depth": 10.0,
+    "angle": 90.00000000001181,
+    "x": 16.000000000000004,
+    "y": 44.0,
+    "z": 11.0
+   }
+  },
+  "C3": {
+   "kind": "corner",
+   "at": [
+    44.00000000000001,
+    18.0,
+    11.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 4.0,
+    "depth": 10.0,
+    "angle": 90.00000000000593,
+    "x": 44.00000000000001,
+    "y": 18.0,
+    "z": 11.0
+   }
+  },
+  "C4": {
+   "kind": "corner",
+   "at": [
+    44.00000000000001,
+    44.0,
+    11.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 4.0,
+    "depth": 10.0,
+    "angle": 90.00000000001185,
+    "x": 44.00000000000001,
+    "y": 44.0,
+    "z": 11.0
+   }
+  },
+  "C5": {
+   "kind": "corner",
+   "at": [
+    76.0,
+    18.0,
+    11.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 4.0,
+    "depth": 10.0,
+    "angle": 90.0,
+    "x": 76.0,
+    "y": 18.0,
+    "z": 11.0
+   }
+  },
+  "C6": {
+   "kind": "corner",
+   "at": [
+    76.0,
+    44.0,
+    11.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 4.0,
+    "depth": 10.0,
+    "angle": 90.0,
+    "x": 76.0,
+    "y": 44.0,
+    "z": 11.0
+   }
+  },
+  "C7": {
+   "kind": "corner",
+   "at": [
+    104.0,
+    18.0,
+    11.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 4.0,
+    "depth": 10.0,
+    "angle": 90.0,
+    "x": 104.0,
+    "y": 18.0,
+    "z": 11.0
+   }
+  },
+  "C8": {
+   "kind": "corner",
+   "at": [
+    104.0,
+    44.0,
+    11.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 4.0,
+    "depth": 10.0,
+    "angle": 90.0,
+    "x": 104.0,
+    "y": 44.0,
+    "z": 11.0
+   }
+  },
+  "R1": {
+   "kind": "fillet",
+   "at": [
+    60.0,
+    58.0,
+    22.0
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "v": {
+    "radius": 6.0,
+    "length": 120.0,
+    "angle": 90.00000000002369,
+    "x": 60.0,
+    "y": 58.0,
+    "z": 22.0
+   }
+  },
+  "E1": {
+   "kind": "round",
+   "at": [
+    10.000000000000004,
+    10.000000000000002,
+    8.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 10.0,
+    "length": 16.0,
+    "angle": 90.00000000002369,
+    "x": 10.000000000000004,
+    "y": 10.000000000000002,
+    "z": 8.0
+   }
+  },
+  "E2": {
+   "kind": "round",
+   "at": [
+    110.0,
+    10.000000000000002,
+    8.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "v": {
+    "radius": 10.0,
+    "length": 16.0,
+    "angle": 90.00000000002372,
+    "x": 110.0,
+    "y": 10.000000000000002,
+    "z": 8.0
+   }
+  },
+  "E3": {
+   "kind": "round",
+   "at": [
+    24.000000000000004,
+    72.0,
+    54.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "v": {
+    "radius": 24.0,
+    "length": 16.0,
+    "angle": 90.00000000002369,
+    "x": 24.000000000000004,
+    "y": 72.0,
+    "z": 54.0
+   }
+  },
+  "E4": {
+   "kind": "round",
+   "at": [
+    96.0,
+    72.0,
+    54.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "v": {
+    "radius": 24.0,
+    "length": 16.0,
+    "angle": 90.00000000000593,
+    "x": 96.0,
+    "y": 72.0,
+    "z": 54.0
+   }
+  }
+ }
+}
